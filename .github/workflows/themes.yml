@@ -9,9 +9,6 @@
 # A pull request can still change this file for its own run. That run cannot write
 # either; what keeps such a change out of main is CODEOWNERS (README.md).
 #
-# TODO before the first use: name the repository of Hearthglow, whose rules are
-# used (OWNER/HEARTHGLOW below).
-#
 # Actions are pinned to a full commit SHA, because a tag can be moved. To update
 # one, take the SHA of the new tag from the action's own repository:
 #   git ls-remote https://github.com/actions/checkout 'refs/tags/v7*'
@@ -43,16 +40,10 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha || github.sha }}
           path: main
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          repository: OWNER/HEARTHGLOW       # TODO: the repository of Hearthglow
-          ref: main                          # TODO: a tag or commit of it
-          path: hearthglow
-          persist-credentials: false
       - name: Check and build
         run: |
           git -C community show origin/dist:index.json > previous.json || rm -f previous.json
-          python3 -I main/tools/validate.py --root community --hearthglow hearthglow --previous previous.json --build out
+          python3 -I main/tools/validate.py --root community --previous previous.json --build out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: github.event_name == 'push'
         with:

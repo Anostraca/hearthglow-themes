@@ -63,17 +63,17 @@ Smaller is better: the console downloads the whole theme.
 ## Sounds
 
 The console plays sound only as MP4 (AAC with a small H.264 picture). This turns
-the sounds of a theme into it and corrects `preset.json` (needs ffmpeg). Run it in
-Hearthglow, before the check:
+the sounds of a theme into it and corrects `preset.json` (needs ffmpeg). Run it
+before the check:
 
 ```sh
-python3 loader/tools/themes.py sounds <this repository>/community/<id>
+python3 tools/rules/loader/tools/themes.py sounds community/<id>
 ```
 
 ## Checking a theme
 
 ```sh
-python3 tools/validate.py --hearthglow <checkout of Hearthglow> <id>
+python3 tools/validate.py <id>
 ```
 
 A preview picture without a console (run in Hearthglow, needs Node.js and Chrome):

@@ -13,8 +13,8 @@
 #   --root DIR                   the repository to check (default: the one of this
 #                                file). The workflow checks a pull request with the
 #                                tools of main, so nothing of the pull request runs
-#   --hearthglow DIR             a checkout of Hearthglow (default: the folder
-#                                above this repository); its rules are used
+#   --hearthglow DIR             a checkout of Hearthglow, to use its rules instead
+#                                of the copy in tools/rules
 #
 # Needs Python 3.9 and nothing else. Exit code 1 if anything is wrong.
 import argparse, hashlib, json, re, shutil, sys
@@ -79,7 +79,7 @@ def check(folder, tools):
     silent = sorted(n for n in {*preset.get('sounds', {}).values(), *filter(None, music)} if not n.endswith('.mp4'))
     if silent:
         raise fail(f'the console plays sound only as .mp4: {", ".join(silent)}. '
-                   f'Run loader/tools/themes.py sounds <this folder> in Hearthglow')
+                   f'Run tools/rules/loader/tools/themes.py sounds <this folder>')
     try:
         repo = json.loads((folder / 'repo.json').read_text(encoding='utf-8'))
     except (ValueError, RecursionError) as e:
@@ -108,7 +108,7 @@ def main():
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--build', type=Path, metavar='DIR')
     ap.add_argument('--previous', type=Path, metavar='FILE')
-    ap.add_argument('--hearthglow', type=Path, default=ROOT.parent, metavar='DIR')
+    ap.add_argument('--hearthglow', type=Path, default=ROOT / 'tools' / 'rules', metavar='DIR')
     ap.add_argument('--root', type=Path, default=ROOT, metavar='DIR')
     args = ap.parse_args()
     if args.ids and args.build: ap.error('--build takes all themes')

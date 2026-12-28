@@ -7,9 +7,6 @@ Hearthglow does not ship them: you pick the ones you want and download them.
 - **Community** themes (`community/`) come from anybody, by pull request. They passed
   the checks and a person looked at them, no more than that.
 
-> The automatic checks are not switched on yet. Until then the owner runs
-> `tools/validate.py` on every pull request and publishes the branch `dist` by hand.
-
 ## Using a theme
 
 On a computer, in a checkout of Hearthglow:
@@ -32,6 +29,7 @@ Then copy the content of `build/console/` to `/data/hearthglow/` on the console.
 | `official/<id>/` | a theme chosen by the owner: `preset.json`, `assets/`, `preview.png`, `LICENSE.txt`, `repo.json` |
 | `community/<id>/` | a theme from a pull request, with the same files |
 | `tools/validate.py` | checks themes, builds packages and index |
+| `tools/rules/` | the rules of Hearthglow that `validate.py` uses; written by `loader/tools/share_rules.py` there, never by hand |
 | `tools/owner_check.py` | says whether a pull request needs the owner, and which themes it changes that exist already |
 | `retired.txt` | ids of themes that were taken out; nobody can use them again |
 | `.github/CODEOWNERS` | who that is |
@@ -49,8 +47,7 @@ signed: whoever can push here can publish, so keep that circle small.
 
 ## Setting up the repository
 
-1. `.github/workflows/themes.yml`: do the TODOs (repository of Hearthglow).
-   `.github/CODEOWNERS`: put the owner's account in place of `@OWNER`.
+1. `.github/CODEOWNERS`: the owner's account.
 2. Push to `main`. The workflow creates the branch `dist`.
 3. **Settings, Rules, Rulesets**, a branch ruleset for `main`:
    - *Restrict deletions* and *Block force pushes*;
