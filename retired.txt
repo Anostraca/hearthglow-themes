@@ -1,0 +1,2 @@
+# Ids of themes that were taken out. Nobody can use them again: a console that still has the
+# old theme would take a new one with its id for an update. One id in each line.

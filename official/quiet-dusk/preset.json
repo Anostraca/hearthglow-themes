@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "quiet-dusk",
+  "name": "Quiet dusk",
+  "description": "Soft hills under a warm evening sky, with two quiet tones.",
+  "author": "Hearthglow",
+  "version": "1.0.0",
+  "settings": {
+    "tileSize": 120,
+    "focusSize": 170,
+    "rowOffsetY": 60,
+    "wallpaperOn": true,
+    "wallpaper": "quiet-dusk-hills.png",
+    "tabsColor": "#ffd9c0",
+    "focusPlateOn": true,
+    "focusPlateColor": "#f0a078",
+    "focusPlatePad": 5,
+    "focusPlateCorners": 18
+  },
+  "sounds": {
+    "psfx_focus_move": "quiet-dusk-move.mp4",
+    "psfx_change_space": "quiet-dusk-select.mp4"
+  },
+  "variants": [
+    {
+      "id": "dawn",
+      "name": "Dawn",
+      "swatch": [
+        "#26485f",
+        "#f0dcba"
+      ],
+      "settings": {
+        "wallpaper": "quiet-dusk-hills-dawn.png",
+        "tabsColor": "#ffffff",
+        "focusPlateColor": "#f0dcba"
+      }
+    }
+  ]
+}

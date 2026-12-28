@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hearthglow theme index, format 1",
+  "description": "index.json on the dist branch, written by tools/validate.py --build. Readers ignore fields they do not know.",
+  "type": "object",
+  "required": ["format", "themes"],
+  "properties": {
+    "format": { "const": 1 },
+    "themes": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "author", "version", "description", "license", "engine", "size", "sha256", "file", "variants"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]{2,32}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "version": { "type": "string", "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$" },
+          "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "section": { "enum": ["official", "community"], "description": "Folder of the theme in the repository. Missing or unknown = community" },
+          "license": { "type": "string", "description": "SPDX identifier" },
+          "engine": { "type": "integer", "minimum": 1, "description": "Lowest HG_ENGINE_API (loader/src/theme_preset.h) that can show the theme" },
+          "size": { "type": "integer", "minimum": 1, "maximum": 50331648, "description": "Bytes of the package" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Of the package" },
+          "file": { "type": "string", "pattern": "^packages/[a-z0-9-]+-[0-9.]+\\.hgtheme$", "description": "Beside index.json" },
+          "preview": { "type": "string", "pattern": "^previews/[a-z0-9-]+\\.png$" },
+          "preview_size": { "type": "integer", "minimum": 1, "maximum": 6291456, "description": "Bytes of the preview" },
+          "preview_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Of the preview. Without it a console shows none" },
+          "variants": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "swatch"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9-]{2,32}$" },
+                "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+                "swatch": { "type": "array", "maxItems": 4, "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
